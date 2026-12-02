@@ -250,12 +250,27 @@
                 ×
             </button>
 
+            <button
+                class="headshot-modal-arrow headshot-modal-prev"
+                type="button"
+                aria-label="Previous headshot"
+            >
+                ←
+            </button>
 
             <img
                 id="headshotModalImage"
                 src=""
                 alt="Expanded Fadum headshot"
             >
+
+            <button
+                class="headshot-modal-arrow headshot-modal-next"
+                type="button"
+                aria-label="Next headshot"
+            >
+                →
+            </button>
 
         </div>
 
@@ -764,6 +779,11 @@
                 headshotImage.src =
                     headshots[currentHeadshot];
 
+                const modal = document.getElementById("headshotModal");
+                const modalImage = document.getElementById("headshotModalImage");
+                if (modal && modal.classList.contains("active") && modalImage) {
+                    modalImage.src = headshots[currentHeadshot];
+                }
 
                 headshotImage.style.opacity = "1";
 
@@ -855,6 +875,30 @@
         }
 
 
+        function changeModalHeadshot(direction) {
+            showHeadshot(currentHeadshot + direction);
+            document.getElementById("headshotModalImage").src =
+                headshots[(currentHeadshot + direction + headshots.length) % headshots.length];
+        }
+
+        document
+            .querySelector(".headshot-modal-prev")
+            .addEventListener("click", (event) => {
+                event.stopPropagation();
+                showHeadshot(currentHeadshot - 1);
+                document.getElementById("headshotModalImage").src =
+                    headshots[currentHeadshot];
+            });
+
+        document
+            .querySelector(".headshot-modal-next")
+            .addEventListener("click", (event) => {
+                event.stopPropagation();
+                showHeadshot(currentHeadshot + 1);
+                document.getElementById("headshotModalImage").src =
+                    headshots[currentHeadshot];
+            });
+
         document
             .querySelector(
                 ".headshot-modal-close"
@@ -875,10 +919,17 @@
             "keydown",
             (event) => {
 
+                const modal = document.getElementById("headshotModal");
+                if (!modal || !modal.classList.contains("active")) return;
+
                 if (event.key === "Escape") {
-
                     closeHeadshot();
-
+                } else if (event.key === "ArrowRight") {
+                    showHeadshot(currentHeadshot + 1);
+                    document.getElementById("headshotModalImage").src = headshots[currentHeadshot];
+                } else if (event.key === "ArrowLeft") {
+                    showHeadshot(currentHeadshot - 1);
+                    document.getElementById("headshotModalImage").src = headshots[currentHeadshot];
                 }
 
             }

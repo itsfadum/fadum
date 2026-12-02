@@ -9044,3 +9044,165 @@ body {
     .project-details-prompt{text-align:left}
     .project-detail-panel{padding-top:32px}
 }
+
+
+/* =========================================
+   FINAL TOUCH-UPS: HOMEPAGE FIT + LABEL
+========================================= */
+
+/* Keep the PROFESSIONAL label comfortably inside the mobile card. */
+@media (max-width: 700px) {
+    .home-choice-label {
+        max-width: 100%;
+        font-size: 8px;
+        letter-spacing: 1.1px;
+        line-height: 1.35;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .home-choice-content {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+/* Enlarged acting headshot navigation. */
+.headshot-modal-arrow {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10002;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(244, 242, 237, 0.45);
+    border-radius: 50%;
+    background: rgba(16, 24, 32, 0.55);
+    color: #F4F2ED;
+    font-size: 23px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.headshot-modal-arrow:hover {
+    background: #3157D5;
+    border-color: #3157D5;
+}
+
+.headshot-modal-prev { left: clamp(14px, 3vw, 42px); }
+.headshot-modal-next { right: clamp(14px, 3vw, 42px); }
+
+@media (max-width: 600px) {
+    .headshot-modal-arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+}
+
+
+/* =========================================
+   HOMEPAGE HERO + SECTION SPACING REFINEMENT
+========================================= */
+
+/* Give the welcome line a deliberate typographic treatment above FADUM. */
+.home-name-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.home-welcome-line {
+    margin: 0 0 5px 1%;
+    color: rgba(244, 242, 237, 0.78);
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(23px, 2.2vw, 34px);
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: -0.6px;
+    line-height: 1.05;
+    position: relative;
+    z-index: 2;
+}
+
+.home-name::after {
+    content: none !important;
+}
+
+/* Bring each WORK / ACTING / MUSIC title closer to its numbered label. */
+.home-choice {
+    justify-content: flex-start;
+}
+
+.home-choice-content {
+    margin-top: clamp(38px, 5vh, 58px);
+}
+
+@media (max-width: 700px) {
+    .home-welcome-line {
+        margin-bottom: 4px;
+        font-size: clamp(19px, 5vw, 27px);
+    }
+
+    .home-choice-content {
+        margin-top: 30px;
+    }
+}
+
+
+/* Homepage typography and lower-section height adjustment. */
+.home-welcome-line,
+.begin-heading p {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(30px, 3.5vw, 42px);
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    line-height: 1;
+}
+
+.home-welcome-line {
+    color: #F4F2ED;
+    margin: 0 0 8px 1%;
+}
+
+.begin-heading p {
+    margin: 0;
+}
+
+/* Shorten the destination cards so the footer divider sits higher. */
+.home-choice {
+    min-height: 190px;
+}
+
+.new-welcome-footer {
+    margin-top: 18px;
+    padding-top: 12px;
+}
+
+@media (max-width: 700px) {
+    .home-welcome-line,
+    .begin-heading p {
+        font-size: clamp(27px, 7vw, 34px);
+    }
+
+    .home-choice {
+        min-height: 175px;
+    }
+
+    .new-welcome-footer {
+        margin-top: 14px;
+        padding-top: 10px;
+    }
+}
+
+
+/* Add a little more breathing room between the welcome line and FADUM. */
+.home-welcome-line {
+    margin-bottom: 22px;
+}
