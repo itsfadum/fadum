@@ -8886,3 +8886,161 @@ body {
         padding-left: 0;
     }
 }
+
+
+/* Interactive selected-projects showcase */
+.projects-showcase{
+    max-width:1500px;
+    margin:0 auto 180px;
+    padding:70px 6%;
+    background:#F4F2ED;
+    color:#111111;
+    position:relative;
+}
+.projects-showcase > .section-label{
+    color:#3157D5;
+    margin-bottom:30px;
+}
+.projects-showcase h2{
+    margin:0 0 50px;
+    color:#111111;
+    font-size:clamp(45px,6vw,90px);
+    font-weight:600;
+    letter-spacing:-4px;
+    line-height:.95;
+}
+.projects-showcase h2 span{
+    color:#3157D5;
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;
+    font-weight:600;
+}
+.projects-showcase-content{min-width:0}
+.project-card-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    border-top:1px solid rgba(17,17,17,.22);
+    border-bottom:1px solid rgba(17,17,17,.22);
+}
+.project-card{
+    position:relative;
+    min-width:0;
+    min-height:245px;
+    padding:22px 20px 20px;
+    border:0;
+    border-right:1px solid rgba(17,17,17,.18);
+    background:transparent;
+    color:#111111;
+    text-align:left;
+    font:inherit;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    cursor:pointer;
+    transition:background .3s ease;
+}
+.project-card:first-child{padding-left:0}
+.project-card:nth-child(3){border-right:0}
+.project-card:hover,.project-card:focus-visible,.project-card.is-active{
+    background:rgba(49,87,213,.055);
+    outline:none;
+}
+.project-card.is-active{box-shadow:inset 0 -3px #3157D5}
+.project-card-index{
+    color:#3157D5;
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:1.6px;
+}
+.project-card-icon{
+    align-self:flex-end;
+    margin:10px 0 12px;
+    color:#3157D5;
+    font-size:25px;
+    transition:transform .3s ease;
+}
+.project-card:hover .project-card-icon,.project-card.is-active .project-card-icon{
+    transform:translate(3px,-3px);
+}
+.project-card-title{
+    display:block;
+    margin-top:auto;
+    color:#111111;
+    font-size:clamp(20px,2.1vw,30px);
+    line-height:1.05;
+    font-weight:600;
+    letter-spacing:-1px;
+}
+.project-card-title em{
+    color:#3157D5;
+    font-family:"Cormorant Garamond",serif;
+    font-size:1.18em;
+    font-weight:600;
+}
+.project-card-tools{
+    margin-top:13px;
+    color:rgba(17,17,17,.58);
+    font-size:10px;
+    line-height:1.5;
+}
+.project-card-action{
+    display:flex;
+    justify-content:space-between;
+    width:100%;
+    margin-top:24px;
+    padding-top:13px;
+    border-top:1px solid rgba(17,17,17,.18);
+    color:rgba(17,17,17,.72);
+    font-size:8px;
+    font-weight:700;
+    letter-spacing:1.2px;
+}
+.project-card-upcoming{cursor:default;opacity:.72}
+.project-card-upcoming:hover{background:transparent}
+.project-card-upcoming .project-card-title{color:rgba(17,17,17,.8)}
+.project-card-upcoming .project-card-action{color:#3157D5}
+.project-details-stage{margin-top:28px}
+.project-details-prompt{
+    padding:17px 0 0;
+    color:rgba(17,17,17,.42);
+    font-size:9px;
+    letter-spacing:2px;
+    text-align:right;
+}
+.project-detail-panel{
+    max-width:none;
+    margin:0;
+    padding:48px 0 0;
+    background:transparent;
+    color:#111111;
+    border-top:1px solid rgba(17,17,17,.2);
+    animation:projectPanelIn .45s cubic-bezier(.22,1,.36,1) both;
+}
+.project-detail-panel[hidden]{display:none!important}
+.project-detail-panel .project-content{max-width:none}
+.project-detail-panel .project-heading h2{font-size:clamp(42px,6vw,78px)}
+.project-detail-panel .project-heading{margin-bottom:40px}
+.project-detail-panel .dashboard-wrapper{margin-bottom:35px}
+@keyframes projectPanelIn{
+    from{opacity:0;transform:translateY(14px)}
+    to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:900px){
+    .projects-showcase{padding:55px 6%}
+    .projects-showcase h2{font-size:clamp(42px,8vw,68px)}
+}
+@media(max-width:650px){
+    .projects-showcase{margin-bottom:100px;padding:42px 6%}
+    .project-card-grid{grid-template-columns:1fr}
+    .project-card,.project-card:first-child{
+        min-height:190px;
+        padding:20px 0;
+        border-right:0;
+        border-bottom:1px solid rgba(17,17,17,.18);
+    }
+    .project-card:last-child{border-bottom:0}
+    .project-card-icon{margin:4px 0 8px}
+    .project-card-title{font-size:27px}
+    .project-details-prompt{text-align:left}
+    .project-detail-panel{padding-top:32px}
+}

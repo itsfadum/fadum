@@ -536,3 +536,19 @@ document.addEventListener("DOMContentLoaded", () => {
     updateCarousel(0);
 
 });
+
+/* Interactive project cards */
+document.addEventListener("DOMContentLoaded", () => {
+ const cards = document.querySelectorAll(".project-card[data-project]");
+ const panels = document.querySelectorAll(".project-detail-panel");
+ const prompt = document.querySelector(".project-details-prompt");
+ cards.forEach(card => card.addEventListener("click", () => {
+  const target = document.getElementById(`project-detail-${card.dataset.project}`);
+  const close = card.getAttribute("aria-expanded") === "true";
+  cards.forEach(c => { c.setAttribute("aria-expanded", "false"); c.classList.remove("is-active"); });
+  panels.forEach(p => { p.hidden = true; });
+  if (close) { if (prompt) prompt.hidden = false; return; }
+  card.setAttribute("aria-expanded", "true"); card.classList.add("is-active");
+  if (target) target.hidden = false; if (prompt) prompt.hidden = true;
+ }));
+});

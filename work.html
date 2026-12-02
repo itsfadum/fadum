@@ -596,9 +596,32 @@
              FEATURED PROJECT 01: E-COMMERCE
         ====================================== -->
 
-        <section
-            id="projects"
-            class="project-section project-ecommerce reveal"
+        <!-- SELECTED PROJECTS -->
+<section id="projects" class="projects-showcase reveal">
+ <p class="section-label">04 / PROJECTS</p>
+ <h2>Some things I've <span>worked on.</span></h2>
+ <div class="projects-showcase-content">
+  <div class="project-card-grid" role="group" aria-label="Select a project to view details">
+   <button class="project-card" type="button" data-project="ecommerce" aria-expanded="false" aria-controls="project-detail-ecommerce">
+    <span class="project-card-index">01 / DATA ANALYTICS</span><span class="project-card-icon" aria-hidden="true">↗</span>
+    <span class="project-card-title">E-commerce<br><em>Sales Analysis.</em></span><span class="project-card-tools">SQL · SQLite · Microsoft Excel</span>
+    <span class="project-card-action">EXPLORE PROJECT <span aria-hidden="true">＋</span></span>
+   </button>
+   <button class="project-card" type="button" data-project="netflix" aria-expanded="false" aria-controls="project-detail-netflix">
+    <span class="project-card-index">02 / DATA ANALYTICS</span><span class="project-card-icon" aria-hidden="true">↗</span>
+    <span class="project-card-title">Netflix<br><em>Content Analysis.</em></span><span class="project-card-tools">Microsoft Excel · Data Analytics</span>
+    <span class="project-card-action">EXPLORE PROJECT <span aria-hidden="true">＋</span></span>
+   </button>
+   <div class="project-card project-card-upcoming" aria-label="Third project coming soon">
+    <span class="project-card-index">03 / COMING SOON</span><span class="project-card-icon" aria-hidden="true">✳</span>
+    <span class="project-card-title">A new project<br><em>is in the works.</em></span><span class="project-card-tools">Currently in development</span>
+    <span class="project-card-action">PROJECT UPLOADING SOON</span>
+   </div>
+  </div>
+  <div class="project-details-stage" aria-live="polite"><p class="project-details-prompt">SELECT A PROJECT TO EXPLORE</p>
+   <div class="project-details-panels">
+<section
+            class="project-section project-detail-panel project-ecommerce" id="project-detail-ecommerce" hidden
         >
 
             <div class="project-number">
@@ -724,14 +747,8 @@
             </div>
 
         </section>
-
-
-        <!-- =====================================
-             FEATURED PROJECT 02: NETFLIX
-        ====================================== -->
-
-        <section
-            class="project-section project-netflix reveal"
+<section
+            class="project-section project-detail-panel project-netflix" id="project-detail-netflix" hidden
         >
 
             <div class="project-number">
@@ -922,6 +939,19 @@
             </div>
 
         </section>
+   </div>
+  </div>
+ </div>
+</section>
+
+
+
+
+        <!-- =====================================
+             FEATURED PROJECT 02: NETFLIX
+        ====================================== -->
+
+        
 
 
         <!-- =====================================
