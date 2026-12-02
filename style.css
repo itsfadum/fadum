@@ -9206,3 +9206,40 @@ body {
 .home-welcome-line {
     margin-bottom: 22px;
 }
+
+
+/* Homepage final mobile label fit and welcome-line accent. */
+.home-welcome-line span {
+    color: #6C8CFF;
+}
+
+@media (max-width: 700px) {
+    .home-choice-number {
+        max-width: 100%;
+        font-size: 9px;
+        letter-spacing: 1.15px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+
+    .home-choice {
+        min-width: 0;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .home-choice-number {
+        font-size: 8px;
+        letter-spacing: 0.85px;
+    }
+}
+
+
+/* Match the welcome line to the homepage's existing blue accent. */
+.home-welcome-line,
+.home-welcome-line span {
+    color: #6C8CFF;
+}
