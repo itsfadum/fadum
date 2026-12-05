@@ -3517,6 +3517,25 @@ a {
 }
 
 
+.credit-role strong {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.credit-role .credit-size {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: #7D8490;
+    opacity: 0.9;
+}
+
+
 .credit-future {
 
     opacity:
