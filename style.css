@@ -63,7 +63,9 @@ a {
 
     overflow: hidden;
 
-    background: #111111;
+    background: linear-gradient(125deg, #090b12 0%, #111827 24%, #142044 48%, #10131e 72%, #1b2545 100%);
+    background-size: 300% 300%;
+    animation: homeGradientFlow 18s ease-in-out infinite;
 
     color: #F4F2ED;
 
@@ -160,6 +162,41 @@ a {
             transparent 70%
         );
 
+}
+
+
+/* =========================================
+   CINEMATIC HOMEPAGE BACKGROUND
+========================================= */
+
+/* The animated gradient now provides the background movement. */
+.home-orb-one,
+.home-orb-two {
+    display: none;
+}
+
+@keyframes homeGradientFlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Sparse, low-contrast particles for a subtle cinematic atmosphere. */
+
+
+
+
+@media (prefers-reduced-motion: reduce) {
+    .new-welcome,
+    .home-orb-one,
+    .home-orb-two,
+    
+
+    .new-welcome {
+        background-position: 50% 50%;
+    }
+
+    
 }
 
 
@@ -9261,4 +9298,130 @@ body {
 .home-welcome-line,
 .home-welcome-line span {
     color: #6C8CFF;
+}
+
+
+/* =========================================
+   HOMEPAGE: DARK TEAL-BLUE FLOWING MESH
+========================================= */
+.new-welcome { position:relative; isolation:isolate; background:#08090b !important; overflow:hidden; }
+.new-welcome::before,.new-welcome::after { content:none !important; }
+.home-wave-field { position:absolute; z-index:0; pointer-events:none; left:-2%; top:24%; width:104%; height:76%; opacity:.82; overflow:hidden; transform:translate3d(0,0,0); animation:meshWaveDrift 28s ease-in-out infinite alternate; -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 13%,#000 78%,transparent 100%); mask-image:linear-gradient(to bottom,transparent 0%,#000 13%,#000 78%,transparent 100%); }
+.home-wave-art { display:block; width:100%; height:100%; overflow:visible; }
+.home-wave-art .mesh-lines { opacity:.78; animation:meshLineFlow 22s ease-in-out infinite alternate; }
+.home-wave-art .mesh-solid { opacity:.72; animation:meshCrestPulse 14s ease-in-out infinite alternate; }
+.home-wave-art .crest-haze { stroke:#5ba9a5; }
+.home-wave-art .crest-edge { stroke:#8ab9c2; }
+.home-grid,.home-orb-one,.home-orb-two { display:none !important; }
+.new-welcome > :not(.home-wave-field) { position:relative; z-index:2; }
+@keyframes meshWaveDrift { from { transform:translate3d(-.5%,0,0) scaleY(.985); } to { transform:translate3d(.5%,1.2%,0) scaleY(1.015); } }
+@keyframes meshLineFlow { from { transform:translate3d(-.4%,-4px,0); } to { transform:translate3d(.4%,5px,0); } }
+@keyframes meshCrestPulse { from { opacity:.48; } to { opacity:.78; } }
+@media (prefers-reduced-motion:reduce) { .home-wave-field,.home-wave-art .mesh-lines,.home-wave-art .mesh-solid { animation:none !important; } }
+
+
+/* =========================================
+   FULL-PAGE TRUE 3D MESH WAVE BACKGROUND
+   ========================================= */
+.new-welcome {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #08090b !important;
+}
+.home-wave-canvas {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    left: 0;
+    right: 0;
+    top: 24%;
+    bottom: 0;
+    width: 100%;
+    height: 76%;
+    display: block;
+    opacity: .88;
+}
+.home-grid, .home-orb-one, .home-orb-two, .home-wave-field {
+    display: none !important;
+}
+.new-welcome > :not(.home-wave-canvas) {
+    position: relative;
+    z-index: 2;
+}
+@media (max-width: 700px) {
+    .home-wave-canvas { opacity: .76; top: 30%; height: 70%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .home-wave-canvas { opacity: .70; top: 30%; height: 70%; }
+    
+}
+
+
+/* FINAL POSITION FIX: keep the original near-black background and place the mesh
+   behind the homepage content, beginning around the middle and flowing downward. */
+.new-welcome {
+    background: #111111 !important;
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+}
+.home-wave-canvas {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: 35% !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 65% !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    opacity: .96 !important;
+}
+.new-welcome > :not(.home-wave-canvas) {
+    position: relative;
+    z-index: 2;
+}
+.home-grid, .home-orb-one, .home-orb-two, .home-wave-field {
+    display: none !important;
+}
+@media (max-width: 700px) {
+    .home-wave-canvas { top: 35% !important; height: 65% !important; opacity: .92 !important; }
+}
+
+
+/* FINAL TOUCHUPS: fuller mesh, brighter blue, and more visible particles. */
+.home-wave-canvas {
+    top: 25% !important;
+    bottom: 0 !important;
+    height: 75% !important;
+    opacity: 1 !important;
+}
+@media (max-width: 700px) {
+    .home-wave-canvas { top: 25% !important; bottom: 0 !important; height: 75% !important; opacity: 1 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    
+}
+
+
+/* PARTICLE GLOW + STABLE WEBGL BACKGROUND */
+.home-wave-canvas {
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    contain: strict;
+    will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+    
+}
+
+
+/* TEMPORARY FONT TEST: Rakkas on FADUM, WORK, ACTING, and MUSIC only. */
+.new-welcome .home-name,
+.new-welcome .home-choice-content h2 {
+    font-family: "Rakkas", cursive !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.015em;
 }
