@@ -3585,222 +3585,76 @@ a {
 ========================================= */
 
 .reels-section {
-
-    max-width:
-        1500px;
-
-    margin:
-        0 auto 180px;
-
-    padding-top:
-        40px;
-
-    border-top:
-        1px solid
-        rgba(244, 242, 237, 0.2);
-
-    display:
-        grid;
-
-    grid-template-columns:
-        120px 1fr;
-
-    gap:
-        70px;
+    max-width: 1500px;
+    margin: 0 auto 180px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(244, 242, 237, 0.2);
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 70px;
 }
-
 
 .reels-content {
-
-    max-width:
-        1100px;
+    width: 100%;
+    max-width: none;
 }
 
+.reels-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
+    align-items: center;
+    gap: clamp(14px, 1.8vw, 26px);
+}
+
+.reels-copy {
+    position: relative;
+    z-index: 1;
+    padding-top: 34px;
+}
 
 .reels-heading-row {
-
-    display:
-        flex;
-
-    justify-content:
-        space-between;
-
-    align-items:
-        flex-end;
-
-    gap:
-        40px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    gap: 40px;
 }
-
 
 .reels-heading-row h2 {
-
-    margin-bottom:
-        70px;
+    margin-bottom: 20px;
 }
 
-
-.reel-counter {
-
-    font-size:
-        11px;
-
-    letter-spacing:
-        2px;
-
-    color:
-        #6C8CFF;
-
-    padding-bottom:
-        75px;
+.youtube-channel-embed {
+    position: relative;
+    justify-self: end;
+    width: 100%;
+    max-width: 920px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #000000;
 }
 
-
-.reel-player {
-
-    position:
-        relative;
-
-    display:
-        grid;
-
-    grid-template-columns:
-        65px 1fr 65px;
-
-    gap:
-        15px;
-
-    align-items:
-        center;
+.youtube-channel-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
 }
 
-
-.reel-player video {
-
-    width:
-        100%;
-
-    aspect-ratio:
-        16 / 9;
-
-    display:
-        block;
-
-    background:
-        #000000;
-
-    transition:
-        opacity 0.25s ease;
+.youtube-channel-link {
+    display: inline-block;
+    margin-top: 0;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #6C8CFF;
+    color: #F4F2ED;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    transition: color 0.3s ease;
 }
 
-
-.reel-arrow {
-
-    width:
-        55px;
-
-    height:
-        55px;
-
-    border:
-        1px solid
-        rgba(244, 242, 237, 0.3);
-
-    border-radius:
-        50%;
-
-    background:
-        transparent;
-
-    color:
-        #F4F2ED;
-
-    font-size:
-        20px;
-
-    cursor:
-        pointer;
-
-    transition:
-        all 0.3s ease;
-}
-
-
-.reel-arrow:hover {
-
-    background:
-        #F4F2ED;
-
-    color:
-        #111111;
-
-    transform:
-        scale(1.08);
-}
-
-
-.reel-info {
-
-    display:
-        flex;
-
-    justify-content:
-        space-between;
-
-    gap:
-        40px;
-
-    padding-top:
-        25px;
-
-    border-top:
-        1px solid
-        rgba(244, 242, 237, 0.2);
-
-    margin-top:
-        20px;
-}
-
-
-.reel-number-label {
-
-    font-size:
-        9px;
-
-    letter-spacing:
-        2px;
-
-    color:
-        #6C8CFF;
-
-    margin-bottom:
-        7px;
-}
-
-
-.reel-info h3 {
-
-    font-size:
-        22px;
-
-    font-weight:
-        600;
-}
-
-
-.reel-info > p {
-
-    max-width:
-        300px;
-
-    font-size:
-        13px;
-
-    opacity:
-        0.5;
-
-    line-height:
-        1.5;
+.youtube-channel-link:hover {
+    color: #6C8CFF;
 }
 
 
@@ -4266,56 +4120,24 @@ a {
     }
 
 
+    .reels-layout {
+        grid-template-columns: 1fr;
+        gap: 34px;
+    }
+
+    .reels-copy {
+        padding-top: 0;
+    }
+
     .reels-heading-row {
-
-        flex-direction:
-            column;
-
-        align-items:
-            flex-start;
-
-        gap:
-            0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
     }
 
-
-    .reel-counter {
-
-        padding-bottom:
-            30px;
-    }
-
-
-    .reel-player {
-
-        grid-template-columns:
-            40px 1fr 40px;
-
-        gap:
-            5px;
-    }
-
-
-    .reel-arrow {
-
-        width:
-            38px;
-
-        height:
-            38px;
-
-        font-size:
-            15px;
-    }
-
-
-    .reel-info {
-
-        flex-direction:
-            column;
-
-        gap:
-            15px;
+    .youtube-channel-embed {
+        justify-self: stretch;
+        max-width: none;
     }
 
 
@@ -4988,7 +4810,7 @@ a {
 
 .professional-links-section h2 span {
 
-    display: block;
+    display: inline;
 
     font-family:
         "Cormorant Garamond",
@@ -4997,6 +4819,10 @@ a {
     font-style: italic;
 
     font-weight: 600;
+
+    font-size: 1.22em;
+
+    line-height: 0.8;
 
     color: #3157D5;
 }

@@ -15,12 +15,12 @@
 
     float heightAt(float x, float d, float t) {
       float envelope = smoothstep(-0.95, -0.18, d) * (1.0 - smoothstep(0.82, 1.0, d));
-      float swellA = sin(x * 2.25 + d * 3.1 + t * 0.48) * 0.17;
-      float swellB = sin(x * 4.15 - d * 2.0 - t * 0.32) * 0.075;
-      float swellC = cos(x * 1.35 + d * 6.0 + t * 0.22) * 0.045;
-      float traveling = sin(x * 1.55 - t * 0.28 + sin(d * 4.0) * 0.55) * 0.09;
-      float ridge = exp(-pow((x + 0.42 + sin(t * 0.12) * 0.22) * 1.45, 2.0)) * 0.12;
-      return (swellA + swellB + swellC + traveling + ridge) * envelope;
+      // One broad, low-frequency swell keeps the mesh flowing without
+      // the overlapping wave interference that created the ripple effect.
+      float mainSwell = sin(x * 1.55 + d * 2.15 + t * 0.16) * 0.15;
+      float softContour = cos(x * 0.72 + d * 2.65 + t * 0.08) * 0.035;
+      float broadRidge = exp(-pow((x + 0.42) * 1.05, 2.0)) * 0.055;
+      return (mainSwell + softContour + broadRidge) * envelope;
     }
 
     vec3 surfacePoint(float x, float d, float t) {

@@ -17,6 +17,9 @@
     <style>
         .music-coming-soon {
             min-height: 100vh;
+            opacity: 0;
+            transform: translateY(16px);
+            animation: musicPageReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             background: #111;
             color: #F4F2ED;
             padding: 30px 5%;
@@ -24,6 +27,19 @@
             flex-direction: column;
             position: relative;
             overflow: hidden;
+        }
+        @keyframes musicPageReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .music-coming-soon {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
         }
         .music-coming-soon::before {
             content: "";

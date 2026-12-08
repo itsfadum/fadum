@@ -425,98 +425,38 @@
             <div class="reels-content">
 
                 <p class="acting-section-label">
-                    DEMO REELS
+                    REELS
                 </p>
 
+                <div class="reels-layout">
+                    <div class="reels-copy">
+                        <div class="reels-heading-row">
+                            <h2>
+                                See me
+                                <span>in action.</span>
+                            </h2>
+                        </div>
 
-                <div class="reels-heading-row">
-
-                    <h2>
-                        See me
-                        <span>in action.</span>
-                    </h2>
-
-
-                    <div class="reel-counter">
-
-                        <span id="reelCurrent">
-                            01
-                        </span>
-
-                        <span>
-                            /
-                        </span>
-
-                        <span id="reelTotal">
-                            03
-                        </span>
-
+                        <a
+                            class="youtube-channel-link"
+                            href="https://www.youtube.com/@ItsFadum"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            VISIT MY YOUTUBE CHANNEL ↗
+                        </a>
                     </div>
 
-                </div>
-
-
-                <div class="reel-player">
-
-                    <button
-                        class="reel-arrow reel-prev"
-                        id="reelPrev"
-                        aria-label="Previous reel"
-                    >
-                        ←
-                    </button>
-
-
-                    <video
-                        id="actingReel"
-                        controls
-                        playsinline
-                        preload="metadata"
-                    >
-
-                        <source
-                            src="videos/reel-1.mp4"
-                            type="video/mp4"
-                        >
-
-                    </video>
-
-
-                    <button
-                        class="reel-arrow reel-next"
-                        id="reelNext"
-                        aria-label="Next reel"
-                    >
-                        →
-
-                    </button>
-
-                </div>
-
-
-                <div class="reel-info">
-
-                    <div>
-
-                        <p
-                            class="reel-number-label"
-                            id="reelLabel"
-                        >
-                            REEL 01
-                        </p>
-
-
-                        <h3 id="reelTitle">
-                            Randy - Scream
-                        </h3>
-
+                    <div class="youtube-channel-embed">
+                        <iframe
+                            src="https://www.youtube.com/embed/klF6AVXXK_s"
+                            title="Fadum's YouTube videos"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen
+                        ></iframe>
                     </div>
-
-
-                    <p id="reelDescription">
-                        Selected acting footage.
-                    </p>
-
                 </div>
 
             </div>
@@ -647,31 +587,6 @@
 
 
                 <a
-                    href="https://resumes.actorsaccess.com/fadum"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-
-                    <span class="contact-link-content">
-
-                        <img
-                            src="images/actors-access-icon.png"
-                            alt=""
-                            class="contact-custom-icon"
-                        >
-
-                        <span>
-                            Actors Access
-                        </span>
-
-                    </span>
-
-                    <strong>↗</strong>
-
-                </a>
-
-
-                <a
                     href="https://instagram.com/itsfadum"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -725,7 +640,7 @@
                     href="https://x.com/ItsFadum"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Fadum on X"
+                    aria-label="Fadum on Twitter"
                 >
 
                     <span class="contact-link-content">
@@ -733,7 +648,7 @@
                         <span class="x-contact-icon" aria-hidden="true">𝕏</span>
 
                         <span>
-                            X / Twitter
+                            Twitter
                         </span>
 
                     </span>
@@ -741,6 +656,32 @@
                     <strong>↗</strong>
 
                 </a>
+
+
+                <a
+                    href="https://resumes.actorsaccess.com/fadum"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+
+                    <span class="contact-link-content">
+
+                        <img
+                            src="images/actors-access-icon.png"
+                            alt=""
+                            class="contact-custom-icon"
+                        >
+
+                        <span>
+                            Actors Access
+                        </span>
+
+                    </span>
+
+                    <strong>↗</strong>
+
+                </a>
+
 
             </div>
 
@@ -964,133 +905,6 @@
 
             }
         );
-
-
-        /* REELS */
-
-        const actingReels = [
-
-            {
-                src: "videos/reel-1.mp4",
-                title: "Randy - Scream",
-                description: "Selected acting footage."
-            },
-
-            {
-                src: "videos/reel-2.mp4",
-                title: "Anson - Easy A",
-                description: "Selected acting footage."
-            },
-
-            {
-                src: "videos/reel-3.mp4",
-                title: "Wally - School Spirits",
-                description: "Selected acting footage."
-            }
-
-        ];
-
-
-        let currentReel = 0;
-
-
-        const actingReel =
-            document.getElementById("actingReel");
-
-        const reelCurrent =
-            document.getElementById("reelCurrent");
-
-        const reelTotal =
-            document.getElementById("reelTotal");
-
-        const reelTitle =
-            document.getElementById("reelTitle");
-
-        const reelDescription =
-            document.getElementById("reelDescription");
-
-        const reelLabel =
-            document.getElementById("reelLabel");
-
-
-        reelTotal.textContent =
-            String(
-                actingReels.length
-            ).padStart(2, "0");
-
-
-        function showReel(index) {
-
-            currentReel =
-                (
-                    index + actingReels.length
-                )
-                %
-                actingReels.length;
-
-
-            actingReel.pause();
-
-            actingReel.style.opacity = "0";
-
-
-            setTimeout(() => {
-
-                actingReel.src =
-                    actingReels[currentReel].src;
-
-                actingReel.load();
-
-                actingReel.style.opacity = "1";
-
-
-                reelCurrent.textContent =
-                    String(
-                        currentReel + 1
-                    ).padStart(2, "0");
-
-
-                reelLabel.textContent =
-                    "REEL " +
-                    String(
-                        currentReel + 1
-                    ).padStart(2, "0");
-
-
-                reelTitle.textContent =
-                    actingReels[currentReel].title;
-
-
-                reelDescription.textContent =
-                    actingReels[currentReel].description;
-
-            }, 180);
-
-        }
-
-
-        document
-            .getElementById("reelPrev")
-            .addEventListener(
-                "click",
-                () => {
-
-                    showReel(currentReel - 1);
-
-                }
-            );
-
-
-        document
-            .getElementById("reelNext")
-            .addEventListener(
-                "click",
-                () => {
-
-                    showReel(currentReel + 1);
-
-                }
-            );
 
     </script>
 
